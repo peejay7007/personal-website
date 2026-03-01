@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Patrick Giwa PhD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #222;
+      --text: #e8e8e8;
+      --muted: #888;
+      --accent: #6ee7b7;
+      --accent-dim: rgba(110, 231, 183, 0.12);
+      --radius: 12px;
+      --max-w: 720px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 80px 0; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    #hero {
+      padding-top: 100px;
+      padding-bottom: 80px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      /* Swap for a real photo: background: url('avatar.jpg') center/cover; */
+    }
+
+    .hero-name {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-titles {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.8;
+    }
+
+    .hero-bio strong { color: var(--text); }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0d0d;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Section headings ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Projects ── */
+    #projects { border-top: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-icon {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .project-name {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .project-link {
+      font-size: 12px;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      transition: gap 0.2s;
+    }
+
+    .project-card:hover .project-link { gap: 8px; }
+
+    /* ── Contact ── */
+    #contact { border-top: 1px solid var(--border); }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 540px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    input, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus { border-color: var(--accent); }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      transition: opacity 0.2s;
+    }
+
+    footer a:hover { opacity: 0.7; }
+
+    /* ── Mobile ── */
+    @media (max-width: 540px) {
+      .nav-links { gap: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <span class="nav-logo">Dr Patrick Giwa</span>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="avatar">PG</div>
+      <h1 class="hero-name">Dr Patrick Giwa PhD</h1>
+      <p class="hero-titles">AI Consultant &nbsp;·&nbsp; AI Solution Builder &nbsp;·&nbsp; Product Consultant<br>Founder, AIImpact Academy</p>
+      <p class="hero-bio">
+        I help organisations <strong>design, build, and deploy AI solutions</strong> that create real-world impact.
+        Through <strong>AIImpact Academy</strong>, I equip founders, teams, and leaders with the frameworks and
+        tools to lead confidently in the age of AI.
+      </p>
+      <div class="cta-group">
+        <a href="https://theaiimpact.com/accelerator" target="_blank" rel="noopener" class="btn btn-primary">
+          Join the Accelerator &rarr;
+        </a>
+        <a href="https://theaiimpact.com/newsletter" target="_blank" rel="noopener" class="btn btn-secondary">
+          Subscribe to Newsletter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">Work</p>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">A selection of things I've built and consulted on.</p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-icon">🚀</div>
+          <div class="project-name">AIImpact Accelerator</div>
+          <p class="project-desc">A structured programme helping founders and executives build and scale AI-powered products from zero to launch.</p>
+          <a href="https://theaiimpact.com/accelerator" target="_blank" rel="noopener" class="project-link">View project &rarr;</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">📬</div>
+          <div class="project-name">AIImpact Newsletter</div>
+          <p class="project-desc">Weekly insights on AI trends, tools, and strategies for builders and decision-makers navigating the AI landscape.</p>
+          <a href="https://theaiimpact.com/newsletter" target="_blank" rel="noopener" class="project-link">View project &rarr;</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🧠</div>
+          <div class="project-name">AI Strategy Consulting</div>
+          <p class="project-desc">Bespoke engagements helping organisations identify AI opportunities, define roadmaps, and implement solutions with measurable ROI.</p>
+          <a href="#contact" class="project-link">Get in touch &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title">Let's work together</h2>
+      <p class="section-sub">Have a project in mind or want to discuss AI strategy? Drop me a message.</p>
+
+      <!--
+        To make the form work, replace ACTION_URL below with a Formspree endpoint:
+        1. Go to https://formspree.io, create a free account
+        2. Create a new form and copy the action URL (e.g. https://formspree.io/f/xyzabc12)
+        3. Replace "ACTION_URL" below with that URL
+      -->
+      <form class="form" action="ACTION_URL" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project or question..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Send message &rarr;</button>
+        </div>
+        <p class="form-note">I typically respond within 1–2 business days.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Dr Patrick Giwa PhD &nbsp;·&nbsp;
+        <a href="https://theaiimpact.com/accelerator" target="_blank" rel="noopener">Accelerator</a>
+        &nbsp;·&nbsp;
+        <a href="https://theaiimpact.com/newsletter" target="_blank" rel="noopener">Newsletter</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
